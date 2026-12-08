@@ -294,3 +294,97 @@ button,a,.button{touch-action:manipulation}
   font-weight: 600;
   letter-spacing: -0.35px;
 }
+
+
+
+/* Piercing Day — campanha responsiva */
+.piercing-day-modal[hidden]{display:none!important}
+.piercing-day-modal{
+  position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+  padding:clamp(12px,3vw,36px);isolation:isolate;
+}
+.piercing-day-backdrop{
+  position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;
+  background:rgba(25,20,19,.76);backdrop-filter:blur(7px);
+}
+.piercing-day-card{
+  position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  width:min(100%,880px);max-height:min(90dvh,740px);overflow:auto;
+  background:#fbf7f3;border:1px solid rgba(190,153,112,.75);
+  box-shadow:0 28px 90px rgba(0,0,0,.32);border-radius:8px;
+  animation:piercingPopupIn .35s ease-out both;
+}
+.piercing-day-visual{position:relative;min-height:540px;background:#e8d9d0;overflow:hidden}
+.piercing-day-visual:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(20,16,15,.7))}
+.piercing-day-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.piercing-day-image-caption{position:absolute;z-index:1;bottom:28px;left:25px;right:20px;color:white;display:grid;gap:5px}
+.piercing-day-image-caption span{font:500 23px 'Cormorant Garamond',serif;letter-spacing:2px}
+.piercing-day-image-caption small{font:600 8px 'Manrope',sans-serif;letter-spacing:2px}
+.piercing-day-content{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.piercing-day-close{
+  position:absolute;z-index:3;right:13px;top:13px;width:38px;height:38px;border-radius:50%;
+  border:1px solid #dfd0c4;background:rgba(251,247,243,.94);color:#55443d;
+  font:300 27px/1 'Manrope';cursor:pointer;display:grid;place-items:center;
+}
+.piercing-day-kicker{font:700 8px 'Manrope',sans-serif;letter-spacing:1.8px;color:#9b7955;line-height:1.7}
+.piercing-day-overline{font:600 9px 'Manrope',sans-serif;letter-spacing:2.4px;color:#88766b;margin:25px 0 5px}
+.piercing-day-content h2{font:500 clamp(48px,6vw,72px)/.95 'Cormorant Garamond',serif;letter-spacing:-1.5px;color:#29211e;margin:0}
+.piercing-day-content h2 em{color:#a87e70;font-weight:400}
+.piercing-day-description{font:400 12px/1.9 'Manrope',sans-serif;color:#76675f;margin:15px 0 25px;max-width:390px}
+.piercing-day-prices-title{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.piercing-day-prices-title span{font:700 8px 'Manrope',sans-serif;letter-spacing:1.8px;color:#9b7955;white-space:nowrap}
+.piercing-day-prices-title i{height:1px;background:#d9c5b5;flex:1}
+.piercing-day-prices{display:grid;gap:7px}
+.piercing-day-prices>div{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px 13px;background:#fff;border:1px solid #eee4dc;border-radius:3px;
+}
+.piercing-day-prices span{font:500 10px 'Manrope',sans-serif;color:#6f625b}
+.piercing-day-prices strong{font:600 19px 'Montserrat',sans-serif;letter-spacing:-.6px;color:#987044;white-space:nowrap;animation:pricePulse 3.4s ease-in-out infinite}
+.piercing-day-prices>div:nth-child(2) strong{animation-delay:.4s}
+.piercing-day-prices>div:nth-child(3) strong{animation-delay:.8s}
+.piercing-day-footnote{font:400 9px/1.7 'Manrope',sans-serif;color:#8b7d74;margin:13px 0 18px}
+.piercing-day-cta{
+  display:flex;justify-content:center;align-items:center;gap:12px;width:100%;
+  padding:15px 18px;background:#24201e;color:#fff;border:1px solid #24201e;
+  font:700 9px 'Manrope',sans-serif;letter-spacing:1.25px;text-align:center;
+  transition:background .2s ease,border-color .2s ease;
+}
+.piercing-day-cta:hover{background:#8b6a4c;border-color:#8b6a4c}
+.piercing-day-dismiss{align-self:center;margin-top:12px;padding:7px 12px;background:transparent;border:0;color:#88766b;font:500 10px 'Manrope';cursor:pointer}
+body.piercing-day-open{overflow:hidden}
+.price-card .price{animation:pricePulse 3.6s ease-in-out infinite;transform-origin:center}
+.price-card:nth-child(3n+2) .price{animation-delay:.45s}
+.price-card:nth-child(3n) .price{animation-delay:.9s}
+@keyframes pricePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.045);opacity:.88}}
+@keyframes piercingPopupIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){
+  .piercing-day-modal{padding:12px}
+  .piercing-day-card{grid-template-columns:minmax(0,1fr);width:min(100%,520px);max-height:94dvh}
+  .piercing-day-visual{min-height:clamp(155px,30vh,245px);height:clamp(155px,30vh,245px)}
+  .piercing-day-visual img{object-position:center 38%}
+  .piercing-day-image-caption{left:18px;bottom:15px}
+  .piercing-day-image-caption span{font-size:19px}
+  .piercing-day-content{padding:25px clamp(19px,6vw,32px) 23px}
+  .piercing-day-overline{margin-top:8px}
+  .piercing-day-content h2{font-size:clamp(45px,12vw,60px)}
+  .piercing-day-description{font-size:11px;line-height:1.7;margin:10px 0 17px}
+  .piercing-day-prices>div{padding:10px 11px}
+  .piercing-day-prices strong{font-size:18px}
+  .piercing-day-footnote{margin:10px 0 13px}
+  .piercing-day-close{right:10px;top:10px}
+}
+@media(max-width:380px){
+  .piercing-day-modal{padding:7px}
+  .piercing-day-card{max-height:96dvh}
+  .piercing-day-visual{height:140px;min-height:140px}
+  .piercing-day-content{padding:19px 15px}
+  .piercing-day-kicker{font-size:7px;letter-spacing:1.2px}
+  .piercing-day-prices span{font-size:9px}
+  .piercing-day-prices strong{font-size:16px}
+  .piercing-day-cta{font-size:8px;padding:13px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .piercing-day-card,.piercing-day-prices strong,.price-card .price{animation:none!important}
+  .piercing-day-cta{transition:none}
+}
