@@ -87,28 +87,3 @@ function restoreRouteFromUrl() {
 window.addEventListener('popstate', restoreRouteFromUrl);
 window.addEventListener('hashchange', restoreRouteFromUrl);
 restoreRouteFromUrl();
-
-
-/* Abertura e fechamento acessíveis do popup Piercing Day */
-const piercingDayModal = document.querySelector('#piercing-day-modal');
-if (piercingDayModal) {
-  const closePiercingDay = () => {
-    piercingDayModal.hidden = true;
-    document.body.classList.remove('piercing-day-open');
-  };
-  const openPiercingDay = () => {
-    piercingDayModal.hidden = false;
-    document.body.classList.add('piercing-day-open');
-    piercingDayModal.querySelector('.piercing-day-close').focus();
-  };
-  piercingDayModal.querySelectorAll('[data-close-piercing-day]').forEach(button =>
-    button.addEventListener('click', closePiercingDay)
-  );
-  piercingDayModal.querySelector('.piercing-day-dismiss').addEventListener('click', closePiercingDay);
-  piercingDayModal.querySelector('#piercing-day-see-prices').addEventListener('click', closePiercingDay);
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !piercingDayModal.hidden) closePiercingDay();
-  });
-  // Exibe na entrada do site; não grava preferência para reaparecer em novas visitas.
-  window.requestAnimationFrame(openPiercingDay);
-}
