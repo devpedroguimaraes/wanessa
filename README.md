@@ -1,15 +1,50 @@
 # Wanessa Cabral — Furo Humanizado & Body Piercing
 
-Site estático responsivo (HTML, CSS e JavaScript). Abra `index.html` no navegador ou publique os arquivos da pasta em um serviço de hospedagem estática.
+Site estático responsivo, em HTML, CSS e JavaScript, com domínio configurado em `CNAME` (wanessacabral.com).
 
-## Conteúdo
-- Identidade visual blush/creme, preto e dourado inspirada no banner de marca incluído.
-- Seções sobre a profissional, serviços, tabela de valores, biossegurança, formação e contato.
-- Botão de contato com WhatsApp configurado para o número informado no banner: +55 (84) 98827-3977.
-- Menu mobile e formulário de mensagem que monta o texto e abre o WhatsApp.
+## Publicar a atualização
 
-## Arquivos
-- `index.html`: estrutura e conteúdo.
-- `assets/style.css`: estilos e responsividade.
-- `assets/script.js`: menu e integração com WhatsApp.
-- `assets/wanessa-banner.jpeg`: imagem de referência da identidade visual.
+1. Faça backup dos arquivos publicados.
+2. Substitua o conteúdo do repositório/pasta de publicação pelos arquivos deste projeto, mantendo a estrutura (inclusive a pasta `procedimentos/`, `assets/`, `sitemap.xml`, `robots.txt` e `CNAME`).
+3. Aguarde a hospedagem publicar a nova versão.
+4. Abra https://wanessacabral.com/ e confirme qual é o endereço final após possíveis redirecionamentos. O sitemap desta versão usa o domínio sem www, conforme o CNAME original. Se o endereço final for diferente, ajuste as referências canônicas, metadados, sitemap e robots antes do envio.
+5. Abra https://wanessacabral.com/sitemap.xml — deve aparecer XML com 15 endereços.
+6. Abra https://wanessacabral.com/robots.txt — deve aparecer texto com a referência ao sitemap.
+7. No Google Search Console (propriedade do domínio já verificada por TXT), envie novamente o sitemap em Sitemaps.
+8. Use Inspeção de URL para testar a URL publicada da home e de alguns procedimentos, por exemplo https://wanessacabral.com/procedimentos/bebe.html. Solicite indexação se apropriado.
+
+A indexação e as posições nas pesquisas são decididas pelo Google. Não remova o registro DNS TXT de verificação existente. Não é necessário colocar o código TXT no HTML.
+
+## Estrutura
+
+- `index.html`: página inicial, serviços, preços e formulário de contato.
+- `procedimentos/*.html`: 14 páginas individuais, com conteúdo disponível mesmo sem JavaScript, URL canônica, título, descrição, metadados sociais e dados estruturados.
+- `procedimento.html`: endereço genérico anterior, mantido como lista de procedimentos (noindex, fora do sitemap).
+- `assets/style.css` e `assets/procedure.css`: identidade visual e responsividade originais.
+- `assets/script.js`: menu, WhatsApp, cartões e compatibilidade com links antigos (#procedimento-...).
+- `assets/procedure.js`: conteúdo original do catálogo.
+- `scripts/build-seo.cjs`: gera os HTMLs de procedimentos, sitemap e robots.
+- `sitemap.xml`: página inicial e 14 procedimentos, sem URLs fragmentadas.
+- `robots.txt`: autoriza rastreamento e indica o sitemap.
+
+## Testar localmente
+
+Com Python instalado, execute na pasta do projeto:
+
+```bash
+python -m http.server 8000
+```
+
+Abra http://localhost:8000/. Não é necessário instalar dependências para servir o site.
+
+## Atualizar o catálogo
+
+Altere o conteúdo em `assets/procedure.js` e mantenha nomes, preços e links correspondentes na tabela do `index.html`. Após alterar, execute:
+
+```bash
+node scripts/build-seo.cjs
+```
+
+O gerador usa os dados do catálogo e o domínio em CNAME. Se adicionar um novo procedimento, inclua sua chave e seu nome SEO no gerador, o link na tabela e a imagem em assets. Ao alterar o domínio, atualize também metadados e dados estruturados da home. Publique os HTMLs e XML atualizados.
+
+Não foram incluídos endereço, cidade, horários ou avaliações não confirmados. Após confirmar o local de atendimento, ajuste os textos e metadados para SEO local.

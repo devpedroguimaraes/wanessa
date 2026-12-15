@@ -16,7 +16,9 @@ const procedureDetails = {
   'bebe': { image: 'assets/banner_bebe_humanizado.png', title: 'Furo de bebê', price: 'R$ 149,99', subtitle: 'Atendimento acolhedor, com avaliação e orientação aos responsáveis.', description: 'O furo de bebê é conduzido com acolhimento à família e atenção ao conforto da criança. A realização depende de avaliação individual, condições adequadas e consentimento dos responsáveis.', steps: ['Conversa com os responsáveis e esclarecimento de dúvidas.', 'Avaliação individual e confirmação de que é apropriado realizar.', 'Planejamento do posicionamento e atendimento cuidadoso.', 'Orientações aos responsáveis para os cuidados posteriores.'], care: 'Os responsáveis recebem orientações claras sobre higiene, observação da região e quando procurar avaliação profissional. A decisão e a realização são individualizadas.' }
 };
 
-window.renderProcedureDetail = function (key) {
+if (typeof module !== 'undefined' && module.exports) module.exports = procedureDetails;
+
+if (typeof window !== 'undefined') window.renderProcedureDetail = function (key) {
   const d = procedureDetails[key]; if (!d) return;
   const view = document.querySelector('#procedure-view');
 
