@@ -10,6 +10,10 @@ const outputDir = path.join(base, 'procedimentos');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const write = (file, content) => fs.writeFileSync(path.join(base, file), content, 'utf8');
 const brand = 'Wanessa Cabral';
+const instagram = 'https://www.instagram.com/wanessafurohumanizado/';
+const cityLabel = 'Natal RN';
+const areaServed = {"@type": "City", "name": "Natal", "containedInPlace": {"@type": "AdministrativeArea", "name": "Rio Grande do Norte", "containedInPlace": {"@type": "Country", "name": "Brasil"}}};
+const faviconLinks = prefix => `<link rel="icon" type="image/png" sizes="192x192" href="${prefix}favicon.png">\n  <link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png">`;
 const names = {
   helix:'Piercing Hélix', rook:'Piercing Rook', 'anti-helix':'Piercing Anti Hélix',
   daith:'Piercing Daith', tragus:'Piercing Tragus', minions:'Piercing Minions',
@@ -23,21 +27,21 @@ const stylesheet = home.match(/<link rel="preconnect"[\s\S]*?<link rel="styleshe
 const urls = [domain + '/'];
 fs.mkdirSync(outputDir, {recursive: true});
 for (const [key, d] of Object.entries(details)) {
-  const title = names[key] + ' | ' + brand;
+  const title = names[key] + ' em ' + cityLabel + ' | ' + brand;
   const url = domain + '/procedimentos/' + key + '.html';
-  const desc = d.subtitle + ' Valor: ' + d.price + '. Conheça os cuidados e agende com Wanessa Cabral.';
+  const desc = d.subtitle + ' Valor: ' + d.price + '. Conheça os cuidados e agende com Wanessa Cabral em Natal, RN.';
   const webp = d.image.replace(/\.png$/i, '.webp');
   const image = fs.existsSync(path.join(base, webp)) ? webp : d.image;
   const preview = domain + '/' + d.image;
   const whatsapp = 'https://wa.me/5584988273977?text=' + encodeURIComponent(`Olá, Wanessa! Gostaria de informações sobre ${d.title} (${d.price}).`);
   const schema = {
     '@context':'https://schema.org', '@graph':[
-      {'@type':'Person','@id':domain+'/#wanessa',name:brand,jobTitle:'Enfermeira',url:domain+'/'},
+      {'@type':'Person','@id':domain+'/#wanessa',name:brand,jobTitle:'Enfermeira',url:domain+'/',sameAs:[instagram]},
       {'@type':'WebPage','@id':url+'#pagina',url,name:title,description:desc,inLanguage:'pt-BR',
         isPartOf:{'@type':'WebSite','@id':domain+'/#website',url:domain+'/',name:brand},
         mainEntity:{'@id':url+'#servico'}},
       {'@type':'Service','@id':url+'#servico',name:names[key],description:d.description,
-        url,provider:{'@id':domain+'/#wanessa'},image:domain+'/'+image,
+        url,provider:{'@id':domain+'/#wanessa'},areaServed,image:domain+'/'+image,
         offers:{'@type':'Offer',price:d.price.replace('R$ ','').replace(',','.'),priceCurrency:'BRL',url}}
     ]
   };
@@ -47,6 +51,7 @@ for (const [key, d] of Object.entries(details)) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7e8df">
+  ${faviconLinks('../')}
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(desc)}">
   <meta name="robots" content="index, follow">
@@ -97,7 +102,7 @@ for (const [key, d] of Object.entries(details)) {
         <aside class="procedure-aside"><div class="procedure-panel">
           <span class="card-symbol">♡</span>
           <h3>Seu cuidado em primeiro lugar</h3>
-          <p>Atendimento acolhedor, orientação e práticas de biossegurança.</p>
+          <p>Atendimento acolhedor em Natal, RN, com orientação e práticas de biossegurança.</p>
           <a class="button dark detail-book" href="${escape(whatsapp)}" target="_blank" rel="noopener noreferrer">Consultar e agendar no WhatsApp ↗</a>
           <a class="button outline detail-back" href="../#precos">Ver outros procedimentos</a>
         </div></aside>
@@ -121,6 +126,7 @@ write('procedimento.html', `<!DOCTYPE html>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Procedimentos | Wanessa Cabral</title>
 <meta name="robots" content="noindex, follow">
+${faviconLinks('./')}
 ${stylesheet.replace(/href="\.\.\//g,'href="./')}
 </head>
 <body>

@@ -47,4 +47,10 @@ node scripts/build-seo.cjs
 
 O gerador usa os dados do catálogo e o domínio em CNAME. Se adicionar um novo procedimento, inclua sua chave e seu nome SEO no gerador, o link na tabela e a imagem em assets. Ao alterar o domínio, atualize também metadados e dados estruturados da home. Publique os HTMLs e XML atualizados.
 
-Não foram incluídos endereço, cidade, horários ou avaliações não confirmados. Após confirmar o local de atendimento, ajuste os textos e metadados para SEO local.
+Cidade de atendimento confirmada: Natal/RN. Instagram oficial informado: https://www.instagram.com/wanessafurohumanizado/. Não foram incluídos endereço exato, horários ou avaliações não confirmados.
+
+## Identidade na pesquisa
+
+O arquivo `favicon.png` (192 × 192), a versão `favicon.ico` (múltiplos tamanhos) e o `apple-touch-icon.png` usam a marca da orelha com piercings dourados. Todos os HTMLs apontam para o ícone. A home e as páginas individuais incluem o perfil oficial nos dados estruturados e em um link visível no rodapé. Depois da publicação, confirme https://wanessacabral.com/favicon.png e solicite nova indexação da home. O Google pode levar dias ou semanas para atualizar o ícone e o ranking; não há garantia de primeira posição.
+
+Recomenda-se inserir https://wanessacabral.com/ na bio do Instagram oficial.
