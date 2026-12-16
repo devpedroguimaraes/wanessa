@@ -54,3 +54,7 @@ Cidade de atendimento confirmada: Natal/RN. Instagram oficial informado: https:/
 O arquivo `favicon.png` (192 × 192), a versão `favicon.ico` (múltiplos tamanhos) e o `apple-touch-icon.png` usam a marca da orelha com piercings dourados. Todos os HTMLs apontam para o ícone. A home e as páginas individuais incluem o perfil oficial nos dados estruturados e em um link visível no rodapé. Depois da publicação, confirme https://wanessacabral.com/favicon.png e solicite nova indexação da home. O Google pode levar dias ou semanas para atualizar o ícone e o ranking; não há garantia de primeira posição.
 
 Recomenda-se inserir https://wanessacabral.com/ na bio do Instagram oficial.
+
+## SEO de marca
+
+A página inicial usa o título `Wanessa Cabral | Site Oficial` e descrição que apresenta a profissional, os serviços e Natal/RN. Os metadados Open Graph e Twitter preservam a mesma identidade. As 14 páginas individuais mantêm os respectivos títulos de serviço e SEO local, e todos os arquivos de favicon continuam no projeto.
